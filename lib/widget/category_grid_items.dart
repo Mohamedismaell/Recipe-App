@@ -31,25 +31,22 @@ class CategoryGridItems extends StatelessWidget {
           ),
         ),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Padding(
               padding: const EdgeInsets.only(top: 12.0),
-              child: Align(
-                alignment: Alignment.topCenter,
-                child: Text(
-                  category.title,
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleLarge!
-                      .copyWith(
-                        color: Theme.of(
-                          context,
-                        ).colorScheme.onSurface,
-                      ),
-                  textAlign: TextAlign.center,
-                ),
+              child: Text(
+                category.title,
+                style: Theme.of(context)
+                    .textTheme
+                    .titleLarge!
+                    .copyWith(
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.onSurface,
+                      fontWeight: FontWeight.bold,
+                    ),
+                textAlign: TextAlign.center,
               ),
             ),
           ],
