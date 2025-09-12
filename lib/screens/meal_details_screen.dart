@@ -3,22 +3,29 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:recipe_app/models/meal.dart';
 import 'package:recipe_app/provider/favorite_meals_provider.dart';
 
-class MealDetailsScreen extends ConsumerWidget {
+class MealDetailsScreen extends ConsumerStatefulWidget {
   const MealDetailsScreen({super.key, required this.meal});
 
   final Meal meal;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<MealDetailsScreen> createState() =>
+      _MealDetailsScreenState();
+}
+
+class _MealDetailsScreenState
+    extends ConsumerState<MealDetailsScreen> {
+  @override
+  Widget build(BuildContext context) {
     final favoriteMeals = ref.watch(favoriteMealsProvider);
-    final isFavorite = favoriteMeals.contains(meal);
+    final isFavorite = favoriteMeals.contains(widget.meal);
     return Scaffold(
       appBar: AppBar(
         title: Row(
           children: [
             Expanded(
               child: Text(
-                meal.title,
+                widget.meal.title,
                 softWrap: true,
                 overflow: TextOverflow.visible,
                 textAlign: TextAlign.center,
@@ -28,7 +35,7 @@ class MealDetailsScreen extends ConsumerWidget {
               onPressed: () {
                 final wasAdded = ref
                     .read(favoriteMealsProvider.notifier)
-                    .toggleMealFavorite(meal);
+                    .toggleMealFavorite(widget.meal);
                 ScaffoldMessenger.of(
                   context,
                 ).clearSnackBars();
@@ -42,8 +49,23 @@ class MealDetailsScreen extends ConsumerWidget {
                   ),
                 );
               },
-              icon: Icon(
-                isFavorite ? Icons.star : Icons.star_border,
+              icon: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 300),
+                transitionBuilder: (child, animation) {
+                  return RotationTransition(
+                    turns: Tween<double>(
+                      begin: 0.2,
+                      end: 1.0,
+                    ).animate(animation),
+                    child: child,
+                  );
+                },
+                child: Icon(
+                  isFavorite
+                      ? Icons.star
+                      : Icons.star_border,
+                  key: ValueKey(isFavorite),
+                ),
               ),
             ),
           ],
@@ -52,11 +74,14 @@ class MealDetailsScreen extends ConsumerWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            Image.network(
-              meal.imageUrl,
-              height: 300,
-              width: double.infinity,
-              fit: BoxFit.cover,
+            Hero(
+              tag: widget.meal.id,
+              child: Image.network(
+                widget.meal.imageUrl,
+                height: 300,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              ),
             ),
             Padding(
               padding: const EdgeInsets.all(10.0),
@@ -75,7 +100,8 @@ class MealDetailsScreen extends ConsumerWidget {
             ),
 
             const SizedBox(height: 6),
-            for (final ingredient in meal.ingredients)
+            for (final ingredient
+                in widget.meal.ingredients)
               Padding(
                 padding: EdgeInsets.all(2.0),
                 child: Text(
@@ -101,7 +127,7 @@ class MealDetailsScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 12),
 
-            for (final step in meal.steps)
+            for (final step in widget.meal.steps)
               Padding(
                 padding: EdgeInsets.symmetric(
                   horizontal: 20,
