@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:recipe_app/models/meal.dart';
 import 'package:recipe_app/provider/favorite_meals_provider.dart';
-import 'package:recipe_app/provider/filter_meals_provider.dart';
 
 class MealDetailsScreen extends ConsumerWidget {
   const MealDetailsScreen({super.key, required this.meal});
