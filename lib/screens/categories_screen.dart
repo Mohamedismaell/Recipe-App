@@ -8,11 +8,10 @@ import 'package:recipe_app/widget/category_grid_items.dart';
 class CategoriesScreen extends StatelessWidget {
   const CategoriesScreen({
     super.key,
-    required this.onToggleMealFavorite,
+
     required this.availableMeals,
   });
   final List<Meal> availableMeals;
-  final void Function(Meal meal) onToggleMealFavorite;
   void _selectedCategory(
     BuildContext context,
     Category category,
@@ -25,7 +24,6 @@ class CategoriesScreen extends StatelessWidget {
         builder: (context) => MealScreen(
           title: category.title,
           meals: filteredMeals,
-          onToggleMealFavorite: onToggleMealFavorite,
         ),
       ),
     );

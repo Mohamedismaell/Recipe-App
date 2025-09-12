@@ -8,22 +8,16 @@ class MealScreen extends StatelessWidget {
     super.key,
     this.title,
     required this.meals,
-    required this.onToggleMealFavorite,
   });
 
   final String? title;
   final List<Meal> meals;
-  final void Function(Meal meal) onToggleMealFavorite;
+
   void _selectedMeal(BuildContext context, Meal meal) {
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (context) {
-          return MealDetailsScreen(
-            meal: meal,
-            onToggleMealFavorite: (Meal meal) {
-              onToggleMealFavorite(meal);
-            },
-          );
+          return MealDetailsScreen(meal: meal);
         },
       ),
     );
@@ -35,17 +29,20 @@ class MealScreen extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(
-            "There is no meals available right now ",
-            textAlign: TextAlign.center,
-            style: Theme.of(context)
-                .textTheme
-                .headlineLarge!
-                .copyWith(
-                  color: Theme.of(
-                    context,
-                  ).colorScheme.onSurface,
-                ),
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Text(
+              "There is no meals available right now ",
+              textAlign: TextAlign.center,
+              style: Theme.of(context)
+                  .textTheme
+                  .headlineLarge!
+                  .copyWith(
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.onSurface,
+                  ),
+            ),
           ),
           Text(
             'Try selecting different category! ',
